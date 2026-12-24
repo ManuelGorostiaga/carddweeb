@@ -7,6 +7,7 @@ var filterFunctions = {
     name: '',
     ability: '',
     set: null,
+    banlist: '',
     customCards: false,
     burnToken: false,
     freezeToken: false,
@@ -42,6 +43,14 @@ function filterDataset(elements) {
             var set = ele.dataset.set.toLowerCase();
             var filterSet = filterFunctions.set.toLowerCase()
             actions.push(set.indexOf(`#${filterSet}#`) > -1);
+        }
+        if (filterFunctions.banlist !== '') {
+            var cardBanlist = ele.dataset.banlist || '0';
+            if (filterFunctions.banlist === 'unlisted') {
+                actions.push(cardBanlist === '0');
+            } else {
+                actions.push(cardBanlist === filterFunctions.banlist);
+            }
         }
 
         if (filterFunctions.burnToken) {
@@ -88,7 +97,7 @@ function filterDataset(elements) {
 
 document.getElementById("cardTypeFilter").onchange = function () {
     filterFunctions.cardType = this.value;
-    var cards = document.querySelectorAll('.card-container');
+    var cards = document.querySelectorAll('#card-list .card-container');
     filterDataset(cards);
 };
 
@@ -102,67 +111,73 @@ landscapeCheckboxes.forEach(x => {
             filterFunctions.landscape.splice(indexToRemove, 1);
         }
 
-        var cards = document.querySelectorAll('.card-container');
+        var cards = document.querySelectorAll('#card-list .card-container');
         filterDataset(cards);
     }
 });
 
 document.getElementById("costFilter").oninput = function () {
     filterFunctions.cost = this.value !== "" ? parseInt(this.value) : null;
-    var cards = document.querySelectorAll('.card-container');
+    var cards = document.querySelectorAll('#card-list .card-container');
     filterDataset(cards);
 };
 
 document.getElementById("attackFilter").oninput = function () {
     filterFunctions.attack = this.value !== "" ? parseInt(this.value) : null;
-    var cards = document.querySelectorAll('.card-container');
+    var cards = document.querySelectorAll('#card-list .card-container');
     filterDataset(cards);
 };
 
 document.getElementById("defenseFilter").oninput = function () {
     filterFunctions.defense = this.value !== "" ? parseInt(this.value) : null;
-    var cards = document.querySelectorAll('.card-container');
+    var cards = document.querySelectorAll('#card-list .card-container');
     filterDataset(cards);
 };
 
 document.getElementById("abilityFilter").oninput = function () {
     filterFunctions.ability = this.value;
-    var cards = document.querySelectorAll('.card-container');
+    var cards = document.querySelectorAll('#card-list .card-container');
     filterDataset(cards);
 };
 
 document.getElementById("nameFilter").oninput = function () {
     filterFunctions.name = this.value;
-    var cards = document.querySelectorAll('.card-container');
+    var cards = document.querySelectorAll('#card-list .card-container');
     filterDataset(cards);
 };
 
 document.getElementById("setFilter").oninput = function () {
     filterFunctions.set = this.value;
-    var cards = document.querySelectorAll('.card-container');
+    var cards = document.querySelectorAll('#card-list .card-container');
     filterDataset(cards);
 }
 
+document.getElementById("banlistFilter").onchange = function () {
+    filterFunctions.banlist = this.value;
+    var cards = document.querySelectorAll('#card-list .card-container');
+    filterDataset(cards);
+};
+
 document.getElementById("customCardFilter").onchange = function () {
     filterFunctions.customCards = this.checked;
-    var cards = document.querySelectorAll('.card-container');
+    var cards = document.querySelectorAll('#card-list .card-container');
     filterDataset(cards);
 };
 
 document.getElementById("burnTokenFilter").onchange = function () {
     filterFunctions.burnToken = this.checked;
-    var cards = document.querySelectorAll('.card-container');
+    var cards = document.querySelectorAll('#card-list .card-container');
     filterDataset(cards);
 };
 
 document.getElementById("freezeTokenFilter").onchange = function () {
     filterFunctions.freezeToken = this.checked;
-    var cards = document.querySelectorAll('.card-container');
+    var cards = document.querySelectorAll('#card-list .card-container');
     filterDataset(cards);
 };
 
 document.getElementById("attackTokenFilter").onchange = function () {
     filterFunctions.attackToken = this.checked;
-    var cards = document.querySelectorAll('.card-container');
+    var cards = document.querySelectorAll('#card-list .card-container');
     filterDataset(cards);
 };

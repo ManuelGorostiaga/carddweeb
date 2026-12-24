@@ -214,9 +214,5 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
-    @if (hostingEnv.IsProduction())
-    {
-        <script src="~/js/anti-domain-swiper.js"></script>
-    }
 </body>
 </html>

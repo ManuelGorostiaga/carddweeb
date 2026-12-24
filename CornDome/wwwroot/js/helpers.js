@@ -8,8 +8,67 @@ function datasetToCard(dataset) {
         cost: dataset.cost,
         attack: dataset.attack,
         defense: dataset.defense,
+        set: dataset.set || "",
+        banlist: dataset.banlist || "0",
         id: dataset.id
     };
+}
+
+function createBanlistBadgeHtml(banlistStatus, sizeClass = "") {
+    const status = String(banlistStatus ?? "0");
+    const modifier = sizeClass ? ` ${sizeClass}` : "";
+    if (status === BanlistStatus.Banned) {
+        return `<span class="banlist-badge banlist-badge--banned${modifier}" title="Banned" aria-label="Banned"></span>`;
+    }
+    if (status === BanlistStatus.Limited) {
+        return `<span class="banlist-badge banlist-badge--limited${modifier}" title="Restricted to 1 per deck" aria-label="Restricted to 1 per deck">1</span>`;
+    }
+    if (status === BanlistStatus.Confusing) {
+        return `<span class="banlist-badge banlist-badge--confusing${modifier}" title="Confusing" aria-label="Confusing">?</span>`;
+    }
+    return "";
+}
+
+function parseCardSortInt(card, key) {
+    const raw = card[key];
+    if (raw === undefined || raw === null || raw === "") {
+        return NaN;
+    }
+    if (key === "set") {
+        const match = String(raw).match(/#(\d+)#/);
+        return match ? parseInt(match[1], 10) : NaN;
+    }
+    return parseInt(raw, 10);
+}
+
+function compareCards(a, b, sortBy, direction) {
+    const dir = direction === "b" ? -1 : 1;
+    const intFields = ["cost", "cardType", "landscape", "attack", "defense", "banlist", "set"];
+
+    if (intFields.includes(sortBy)) {
+        const aVal = parseCardSortInt(a, sortBy);
+        const bVal = parseCardSortInt(b, sortBy);
+        const aMissing = Number.isNaN(aVal);
+        const bMissing = Number.isNaN(bVal);
+
+        if (aMissing !== bMissing) {
+            return aMissing ? 1 : -1;
+        }
+        if (!aMissing && aVal !== bVal) {
+            return (aVal - bVal) * dir;
+        }
+    } else {
+        const nameCmp = (a.name || "").localeCompare(b.name || "");
+        if (nameCmp !== 0) {
+            return nameCmp * dir;
+        }
+    }
+
+    const tieName = (a.name || "").localeCompare(b.name || "");
+    if (tieName !== 0) {
+        return tieName;
+    }
+    return String(a.id || "").localeCompare(String(b.id || ""));
 }
 
 function packString(arr) {

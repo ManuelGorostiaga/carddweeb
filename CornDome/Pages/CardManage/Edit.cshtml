@@ -77,6 +77,18 @@
                             </select>
                         </div>
 
+                        <div class="mb-3">
+                            <label asp-for="EditCard.BanlistStatus" class="form-label fw-semibold">
+                                Banlist Status
+                            </label>
+                            <select class="form-select" asp-for="EditCard.BanlistStatus">
+                                <option value="@((int)BanlistStatus.Unlimited)">Unlimited</option>
+                                <option value="@((int)BanlistStatus.Banned)">Banned</option>
+                                <option value="@((int)BanlistStatus.Limited)">1 Per Deck</option>
+                                <option value="@((int)BanlistStatus.Confusing)">Confusing</option>
+                            </select>
+                        </div>
+
                         <div id="optionalFields" class="pt-3 border-top">
                             <div class="mb-3 landscapeField">
                                 <label asp-for="EditCard.LandscapeId" class="form-label fw-semibold">

@@ -21,7 +21,10 @@
             <div style="padding: 10px 5px; border-bottom: 1px solid lightgray">
                 <h3>Card of the Day</h3>
                 <a asp-page="/Card" asp-route-id="@Model.CardOfTheDay.Id">
-                    <img class="w-100" style="max-width: 250px;" alt="@Model.CardOfTheDay.Name" src="@(Model.BaseUrl + Model.CardOfTheDay.GetRegularImage)" />
+                    <div class="card-of-the-day-wrapper d-inline-block">
+                        <img class="w-100" style="max-width: 250px;" alt="@Model.CardOfTheDay.Name" src="@(Model.BaseUrl + Model.CardOfTheDay.GetRegularImage)" />
+                        <partial name="_BanlistBadge" model="Model.CardOfTheDay.BanlistStatus" />
+                    </div>
                 </a>
             </div>
             <div style="padding: 10px 5px; border-bottom: 1px solid lightgray">

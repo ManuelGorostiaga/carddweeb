@@ -93,7 +93,28 @@
             }
         </div>
 
-        <h2>Creatures, Spells, and Buildings</h2>
+        <div class="deck-cards-header">
+            <h2 class="mb-0">Creatures, Spells, and Buildings</h2>
+            <div class="deck-sort-controls">
+                <label for="deckSortOption">Sort:</label>
+                <select id="deckSortOption" class="form-select form-select-sm" autocomplete="off">
+                    <option value="none">Order Added</option>
+                    <option value="name">Name</option>
+                    <option value="cost">Cost</option>
+                    <option value="cardType">Card Type</option>
+                    <option value="landscape">Landscape</option>
+                    <option value="attack">Attack</option>
+                    <option value="defense">Defense</option>
+                    <option value="banlist">Banlist Status</option>
+                    <option value="set">Set</option>
+                </select>
+                <label for="deckSortAscDesc" class="visually-hidden">Sort direction</label>
+                <select id="deckSortAscDesc" class="form-select form-select-sm" autocomplete="off">
+                    <option value="a">Ascending</option>
+                    <option value="b">Descending</option>
+                </select>
+            </div>
+        </div>
         <div id="deck-cards">
             @if (Model.QueryDeck != null)
             {
@@ -128,6 +149,16 @@
                     {
                         <option value="@(set.Id)">@set.Description</option>
                     }
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="banlistFilter" class="filter-label">Banlist: </label>
+                <select id="banlistFilter" autocomplete="off">
+                    <option value="">- All -</option>
+                    <option value="unlisted">Unlimited (Not on List)</option>
+                    <option value="@((int)BanlistStatus.Banned)">Banned</option>
+                    <option value="@((int)BanlistStatus.Limited)">1 Per Deck</option>
+                    <option value="@((int)BanlistStatus.Confusing)">Confusing</option>
                 </select>
             </div>
             <div class="filter-group">
@@ -193,6 +224,7 @@
                     <option value="attack">Attack</option>
                     <option value="defense">Defense</option>
                     <option value="landscape">Landscape</option>
+                    <option value="banlist">Banlist Status</option>
                 </select>
             </div>
             <div class="filter-group">

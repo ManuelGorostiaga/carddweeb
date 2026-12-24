@@ -40,6 +40,16 @@
                     </select>
                 </div>
                 <div class="filter-group">
+                    <label for="banlistFilter" class="filter-label">Banlist: </label>
+                    <select id="banlistFilter" autocomplete="off">
+                        <option value="">- All -</option>
+                        <option value="unlisted">Unlimited (Not on List)</option>
+                        <option value="@((int)BanlistStatus.Banned)">Banned</option>
+                        <option value="@((int)BanlistStatus.Limited)">1 Per Deck</option>
+                        <option value="@((int)BanlistStatus.Confusing)">Confusing</option>
+                    </select>
+                </div>
+                <div class="filter-group">
                     <label for="nameFilter" class="filter-label">Name: </label>
                     <input type="text" id="nameFilter" />
                 </div>
@@ -100,6 +110,7 @@
                         <option value="attack">Attack</option>
                         <option value="defense">Defense</option>
                         <option value="landscape">Landscape</option>
+                        <option value="banlist">Banlist Status</option>
                     </select>
                 </div>
                 <div class="filter-group">

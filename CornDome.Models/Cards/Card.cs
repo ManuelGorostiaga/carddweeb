@@ -16,6 +16,7 @@ namespace CornDome.Models.Cards
         public int? Defense { get; set; }
         public string Rulings { get; set; } = string.Empty;
         public string FlavorText { get; set; } = string.Empty;
+        public BanlistStatus BanlistStatus { get; set; } = BanlistStatus.Unlimited;
 
         public ICollection<CardImage> CardImages { get; set; } = [];
         public ICollection<CardSet> CardSets { get; set; } = [];

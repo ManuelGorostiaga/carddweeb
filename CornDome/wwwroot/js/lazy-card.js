@@ -17,6 +17,11 @@
                 img.classList.add("loaded");
             };
 
+            tempImg.onerror = () => {
+                img.src = fullSrc;
+                img.classList.add("loaded");
+            };
+
             observer.unobserve(img);
         });
     }, {

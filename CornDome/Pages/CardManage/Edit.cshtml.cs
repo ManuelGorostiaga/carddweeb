@@ -34,6 +34,7 @@ namespace CornDome.Pages.CardManage
                 Id = cardFound.Id,
                 Rulings = cardFound.Rulings,
                 FlavorText = cardFound.FlavorText,
+                BanlistStatus = cardFound.BanlistStatus,
                 CardSets = [.. cardFound.CardSets],
                 ImageUrl = cardFound.GetRegularImage
             };
@@ -66,6 +67,7 @@ namespace CornDome.Pages.CardManage
                 card.CardSets = setsToUpdate;
                 card.Rulings = EditCard.Rulings;
                 card.FlavorText = EditCard.FlavorText;
+                card.BanlistStatus = EditCard.BanlistStatus;
 
                 isSuccess = cardRepository.UpdateCard(card);
             }
@@ -95,6 +97,8 @@ namespace CornDome.Pages.CardManage
                 Id = card.Id,
                 ImageUrl = card.GetRegularImage,
                 Rulings = card.Rulings,
+                FlavorText = card.FlavorText,
+                BanlistStatus = card.BanlistStatus,
                 CardSets = [.. card.CardSets]
             };
 
@@ -140,5 +144,6 @@ namespace CornDome.Pages.CardManage
         public int Id { get; set; }
         public string Rulings { get; set; }
         public string FlavorText { get; set; }
+        public BanlistStatus BanlistStatus { get; set; }
     }
 }

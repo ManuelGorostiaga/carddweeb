@@ -156,6 +156,26 @@ fieldset {
     text-decoration: underline;
 }
 
+.deck-cards-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-block-end: 0.5rem;
+}
+
+.deck-sort-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.deck-sort-controls select {
+    inline-size: auto;
+}
+
 @media (max-width: 1250px) {
     .card:hover {
         transform: scale(1.2);

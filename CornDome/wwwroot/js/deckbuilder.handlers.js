@@ -235,6 +235,8 @@ addButtons.forEach(x => x.onclick = function () {
         cost: dataset.cost,
         attack: dataset.attack,
         defense: dataset.defense,
+        set: dataset.set || "",
+        banlist: dataset.banlist || "0",
         id: dataset.id
     };
 
@@ -418,3 +420,13 @@ document.getElementById('saveModal').addEventListener('hidden.bs.modal', functio
     const errorBox = document.getElementById('apiError');
     errorBox.classList.add('d-none');
 });
+
+document.getElementById("deckSortOption").onchange = function (event) {
+    deckSort.by = event.target.value;
+    sortDeckCards();
+};
+
+document.getElementById("deckSortAscDesc").onchange = function (event) {
+    deckSort.direction = event.target.value;
+    sortDeckCards();
+};

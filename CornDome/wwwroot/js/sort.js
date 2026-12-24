@@ -10,7 +10,7 @@ function sortDataset() {
     items.sort((a, b) => {
         var aField = a.querySelectorAll('.card-container')[0];
         var bField = b.querySelectorAll('.card-container')[0];
-        const intFields = ['cost', 'set', 'attack', 'defense', 'landscape', 'cardType'];
+        const intFields = ['cost', 'set', 'attack', 'defense', 'landscape', 'cardType', 'banlist'];
         const dir = sort.direction === 'a' ? 1 : -1;
         const key = sort.by;
 

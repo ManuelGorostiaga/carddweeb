@@ -1,0 +1,6 @@
+.git
+.local-data
+**/bin
+**/obj
+.vs
+GEMINI.md

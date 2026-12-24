@@ -385,3 +385,15 @@
 #deckDescriptionInput {
     resize: vertical;
 }
+
+.deck-sort-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block: 0.75rem 0.5rem;
+}
+
+.deck-sort-bar select {
+    inline-size: auto;
+}

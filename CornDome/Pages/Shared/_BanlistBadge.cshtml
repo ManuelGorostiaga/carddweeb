@@ -1,0 +1,21 @@
+@model CornDome.Models.Cards.BanlistStatus
+@{
+    var sizeClass = ViewData["BanlistBadgeSize"]?.ToString() switch
+    {
+        "sm" => "banlist-badge--sm",
+        "lg" => "banlist-badge--lg",
+        _ => ""
+    };
+}
+@switch (Model)
+{
+    case CornDome.Models.Cards.BanlistStatus.Banned:
+        <span class="banlist-badge banlist-badge--banned @sizeClass" title="Banned" aria-label="Banned"></span>
+        break;
+    case CornDome.Models.Cards.BanlistStatus.Limited:
+        <span class="banlist-badge banlist-badge--limited @sizeClass" title="Restricted to 1 per deck" aria-label="Restricted to 1 per deck">1</span>
+        break;
+    case CornDome.Models.Cards.BanlistStatus.Confusing:
+        <span class="banlist-badge banlist-badge--confusing @sizeClass" title="Confusing" aria-label="Confusing">?</span>
+        break;
+}

@@ -209,3 +209,85 @@ body {
 .w-55 { width: 55%; }
 .w-65 { width: 65%; }
 .w-70 { width: 70%; }
+
+.card-image {
+    position: relative;
+    aspect-ratio: 5 / 7;
+}
+
+.card-detail-image-wrapper,
+.deck-card-wrapper,
+.card-of-the-day-wrapper {
+    position: relative;
+}
+
+.banlist-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 5;
+    pointer-events: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #000000;
+    border: 2.5px solid #dc2626;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    line-height: 1;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+    user-select: none;
+}
+
+.banlist-badge--banned::after {
+    content: "";
+    position: absolute;
+    width: 88%;
+    height: 2.5px;
+    background-color: #dc2626;
+    transform: rotate(-45deg);
+}
+
+.banlist-badge--sm {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+    border-width: 2px;
+    top: 2px;
+    right: 2px;
+}
+
+.banlist-badge--sm.banlist-badge--banned::after {
+    height: 2px;
+}
+
+.banlist-badge--lg {
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+    border-width: 4px;
+    top: 10px;
+    right: 10px;
+}
+
+.banlist-badge--lg.banlist-badge--banned::after {
+    height: 4px;
+}
+
+.banlist-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background-color: #000000;
+    border: 1.5px solid #dc2626;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.2;
+}

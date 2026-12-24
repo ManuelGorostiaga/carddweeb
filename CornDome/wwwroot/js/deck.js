@@ -303,3 +303,33 @@ const closeSaveModalButton = document.getElementById("closeSaveModalButton");
 closeSaveModalButton.onclick = () => {
     document.getElementById('apiError').classList.add('d-none');
 };
+
+const deckViewSort = {
+    by: "name",
+    direction: "a"
+};
+
+function sortDeckViewCards() {
+    const container = document.getElementById("deck-view-cards");
+    if (!container) return;
+
+    const items = Array.from(container.querySelectorAll(".deck-view-card-item"));
+    items.sort((a, b) => compareCards(a.dataset, b.dataset, deckViewSort.by, deckViewSort.direction));
+    items.forEach(item => container.appendChild(item));
+}
+
+const deckViewSortOption = document.getElementById("deckViewSortOption");
+if (deckViewSortOption) {
+    deckViewSortOption.addEventListener("change", function () {
+        deckViewSort.by = this.value;
+        sortDeckViewCards();
+    });
+}
+
+const deckViewSortAscDesc = document.getElementById("deckViewSortAscDesc");
+if (deckViewSortAscDesc) {
+    deckViewSortAscDesc.addEventListener("change", function () {
+        deckViewSort.direction = this.value;
+        sortDeckViewCards();
+    });
+}

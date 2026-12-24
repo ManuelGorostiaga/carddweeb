@@ -45,6 +45,7 @@ namespace CornDome.Pages.CardManage
                 Cost = AddCard.Cost,
                 Name = AddCard.Name,
                 FlavorText = AddCard.FlavorText,
+                BanlistStatus = AddCard.BanlistStatus,
             };
 
             var addedCard = cardRepository.AddCard(card);
@@ -153,5 +154,6 @@ namespace CornDome.Pages.CardManage
         public IFormFile Image { get; set; }
         public string ImageUrl { get; set; }
         public string FlavorText { get; set; }
+        public BanlistStatus BanlistStatus { get; set; }
     }
 }

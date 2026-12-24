@@ -1,0 +1,49 @@
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
+WORKDIR /src
+
+COPY CornDome.sln ./
+COPY CornDome/CornDome.csproj CornDome/
+COPY CornDome.Api/CornDome.Api.csproj CornDome.Api/
+COPY CornDome.Common/CornDome.Common.csproj CornDome.Common/
+COPY CornDome.Models/CornDome.Models.csproj CornDome.Models/
+COPY CornDome.Repository/CornDome.Repository.csproj CornDome.Repository/
+RUN dotnet restore CornDome/CornDome.csproj
+
+COPY . .
+RUN dotnet publish CornDome/CornDome.csproj -c Release -o /app/publish --no-restore
+
+FROM alpine/git AS assets
+RUN git clone --depth 1 --filter=blob:none --sparse https://github.com/itderrickh/CardDweebData.git /assets && \
+    git -C /assets sparse-checkout set images/small
+
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends libfontconfig1 && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY --from=build /app/publish .
+COPY seed-data/ /app/data/db/
+COPY --from=assets /assets/images/small /app/data/images/small
+
+RUN mkdir -p /var/myapp/keys /app/data/db/backups /app/data/images/upload /app/data/custom-images && \
+    ln -s /app/data/images/small /app/data/images/regular && \
+    chmod -R a+rwX /var/myapp/keys /app/data
+
+ENV ASPNETCORE_ENVIRONMENT=Production
+ENV Cards__Images=/app/data/images
+ENV Cards__Uploads=/app/data/images/upload
+ENV Cards__Custom=/app/data/custom-images
+ENV Cards__CardModifiedLogs=/app/data/changelog.txt
+ENV DatabasePaths__CardsDb=/app/data/db/carddatabase.db
+ENV DatabasePaths__MasterDb=/app/data/db/main_database.db
+ENV DatabasePaths__TournamentDb=/app/data/db/tournament_database.db
+ENV DatabasePaths__BackupLocation=/app/data/db/backups/
+ENV ConnectionStrings__CardsDb="Data Source=/app/data/db/carddatabase.db"
+ENV ConnectionStrings__MasterDb="Data Source=/app/data/db/main_database.db"
+ENV ConnectionStrings__TournamentDb="Data Source=/app/data/db/tournament_database.db"
+ENV Authentication__Google__ClientId="vercel-placeholder-client-id"
+ENV Authentication__Google__ClientSecret="vercel-placeholder-client-secret"
+
+EXPOSE 80
+ENTRYPOINT ["sh", "-c", "ASPNETCORE_URLS=http://+:${PORT:-80} exec dotnet CornDome.dll"]

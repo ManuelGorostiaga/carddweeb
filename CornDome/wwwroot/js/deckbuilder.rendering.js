@@ -1,3 +1,8 @@
+var deckSort = {
+    by: 'none',
+    direction: 'a'
+};
+
 var template = function (card) {
     var element = document.createElement("div");
     element.classList += "card-image deck-card";
@@ -7,13 +12,14 @@ var template = function (card) {
     element.dataset.cardType = card.cardType;
     element.dataset.landscape = card.landscape;
     element.dataset.name = card.name;
-    element.dataset.ability = card.ability;
     element.dataset.cost = card.cost;
     element.dataset.attack = card.attack;
     element.dataset.defense = card.defense;
+    element.dataset.set = card.set || "";
+    element.dataset.banlist = card.banlist || "0";
     element.dataset.id = card.id;
 
-    element.innerHTML = `<img src="${card.cardImage}" alt="${card.name}" style="width: 100%" /><div class="card-overlay remove"></div>`;
+    element.innerHTML = `<img src="${card.cardImage}" alt="${card.name}" style="width: 100%" />${createBanlistBadgeHtml(card.banlist)}<div class="card-overlay remove"></div>`;
     return element;
 }
 
@@ -37,7 +43,19 @@ function renderLandscapes() {
     deckToQuery();
 }
 
+function applyDeckSort() {
+    if (deckSort.by !== 'none') {
+        deck.cards.sort((a, b) => compareCards(a, b, deckSort.by, deckSort.direction));
+    }
+}
+
+function sortDeckCards() {
+    applyDeckSort();
+    renderCards();
+}
+
 function renderCards() {
+    applyDeckSort();
     var cardDrop = document.getElementById("deck-cards");
     cardDrop.innerHTML = "";
     for (var cd of deck.cards) {

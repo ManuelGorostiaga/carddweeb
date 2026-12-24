@@ -27,12 +27,14 @@
              data-cost="@(Model.Card.Cost.HasValue ? Model.Card.Cost.ToString() : "")"
              data-set="@(cardSetText)"
              data-attack="@(Model.Card.Attack.HasValue ? Model.Card.Attack.ToString() : "")"
-             data-defense="@(Model.Card.Defense.HasValue ? Model.Card.Defense.ToString() : "")">
+             data-defense="@(Model.Card.Defense.HasValue ? Model.Card.Defense.ToString() : "")"
+             data-banlist="@((int)Model.Card.BanlistStatus)">
             <div class="card-image">
                 <img data-src="@(Model.Card.Image)"
                      alt="@Model.Card.Name"
                      class="lazy-image w-100"
                      loading="lazy" />
+                <partial name="_BanlistBadge" model="Model.Card.BanlistStatus" />
                 @if (Model.IsAddable)
                 {
                     <div class="card-overlay add"></div>
@@ -59,12 +61,14 @@ else
          data-cost="@(Model.Card.Cost.HasValue ? Model.Card.Cost.ToString() : "")"
          data-set="@(cardSetText)"
          data-attack="@(Model.Card.Attack.HasValue ? Model.Card.Attack.ToString() : "")"
-         data-defense="@(Model.Card.Defense.HasValue ? Model.Card.Defense.ToString() : "")">
+         data-defense="@(Model.Card.Defense.HasValue ? Model.Card.Defense.ToString() : "")"
+         data-banlist="@((int)Model.Card.BanlistStatus)">
         <div class="card-image">
             <img data-src="@(Model.Card.Image)"
                  alt="@Model.Card.Name"
                  class="lazy-image w-100"
                  loading="lazy" />
+            <partial name="_BanlistBadge" model="Model.Card.BanlistStatus" />
             @if (Model.IsAddable)
             {
                 <div class="card-overlay add"></div>

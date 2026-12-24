@@ -23,17 +23,27 @@ else
     </div>
     <div class="card-detail">
         <div class="w-50">
-            <img class="w-100 card-detail-image" 
-                width="500"
-                decoding="async"
-                fetchpriority="high"
-                alt="@selectedRevision.Name"
-                src="@(Model.BaseUrl + selectedRevision.GetRegularImage)" />
+            <div class="card-detail-image-wrapper">
+                <img class="w-100 card-detail-image" 
+                    width="500"
+                    decoding="async"
+                    fetchpriority="high"
+                    alt="@selectedRevision.Name"
+                    src="@(Model.BaseUrl + selectedRevision.GetRegularImage)" />
+                <partial name="_BanlistBadge" model="selectedRevision.BanlistStatus" view-data='new ViewDataDictionary(ViewData) { ["BanlistBadgeSize"] = "lg" }' />
+            </div>
         </div>
         <div class="w-50 p-4">
             <div class="card-text-section">
                 <span class="bold-label">Card Type: </span><br /><span>@selectedRevision.CardType.Value</span>
             </div>
+            @if (selectedRevision.BanlistStatus != BanlistStatus.Unlimited)
+            {
+                <div class="card-text-section">
+                    <span class="bold-label">Banlist Status: </span><br />
+                    <span class="banlist-pill mt-1">@BanlistStatusConverter.ToDisplayString(selectedRevision.BanlistStatus)</span>
+                </div>
+            }
             @if (selectedRevision.Landscape != null)
             {
                 <div class="card-text-section">

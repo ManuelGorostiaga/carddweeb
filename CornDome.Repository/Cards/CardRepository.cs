@@ -111,6 +111,7 @@ namespace CornDome.Repository.Cards
                 dbCard.Defense = card.Defense;
                 dbCard.Rulings = card.Rulings;
                 dbCard.FlavorText = card.FlavorText;
+                dbCard.BanlistStatus = card.BanlistStatus;
 
                 NormalizeCardProperties(dbCard);
 

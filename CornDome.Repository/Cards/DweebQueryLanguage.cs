@@ -414,6 +414,9 @@ namespace CornDome.Repository.Cards
                         parameter,
                         nullable: true);
 
+                case "banlist":
+                    return BuildBanlistStatus(op, value, parameter);
+
                 default:
                     throw new FormatException(
                         $"Unknown search field '{condition.Field}'."
@@ -597,6 +600,31 @@ namespace CornDome.Repository.Cards
 
                 _ => throw new FormatException(
                     $"Invalid numeric operator '{op}'.")
+            };
+        }
+
+        private Expression BuildBanlistStatus(
+            string op,
+            string value,
+            ParameterExpression parameter)
+        {
+            var status = value.Trim().ToLowerInvariant() switch
+            {
+                "0" or "unlimited" or "none" => BanlistStatus.Unlimited,
+                "1" or "banned" => BanlistStatus.Banned,
+                "2" or "limited" or "restricted" or "1perdeck" => BanlistStatus.Limited,
+                "3" or "confusing" => BanlistStatus.Confusing,
+                _ => throw new FormatException($"'{value}' is not a valid banlist status.")
+            };
+
+            var property = Expression.Property(parameter, nameof(Card.BanlistStatus));
+            var constant = Expression.Constant(status);
+
+            return op switch
+            {
+                ":" or "=" => Expression.Equal(property, constant),
+                "!=" => Expression.NotEqual(property, constant),
+                _ => throw new FormatException($"Operator '{op}' is not supported for banlist status.")
             };
         }
 

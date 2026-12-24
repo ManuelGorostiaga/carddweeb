@@ -305,8 +305,9 @@ else
                     @if (Model.QueryDeck.Hero != null)
                     {
                         <div class="w-20">
-                            <a asp-page="/Card" asp-route-id="@Model.QueryDeck.Hero.Id" class="deck-card" data-card-id="@Model.QueryDeck.Hero.Id" data-type="hero">
+                            <a asp-page="/Card" asp-route-id="@Model.QueryDeck.Hero.Id" class="deck-card deck-card-wrapper d-block" data-card-id="@Model.QueryDeck.Hero.Id" data-type="hero">
                                 <img class="w-100" alt="@Model.QueryDeck.Hero.Name" src="@(Model.QueryDeck.Hero.Image)" />
+                                <partial name="_BanlistBadge" model="Model.QueryDeck.Hero.BanlistStatus" />
                             </a>
                         </div>
                     }
@@ -314,19 +315,52 @@ else
                     @foreach (var landscape in Model.QueryDeck.Landscapes.Where(x => x != null))
                     {
                         <div class="w-20">
-                            <a asp-page="/Card" asp-route-id="@landscape.Id" class="deck-card" data-card-id="@landscape.Id" data-type="landscape">
+                            <a asp-page="/Card" asp-route-id="@landscape.Id" class="deck-card deck-card-wrapper d-block" data-card-id="@landscape.Id" data-type="landscape">
                                 <img class="w-100" alt="@landscape.Name" src="@(landscape.Image)" />
+                                <partial name="_BanlistBadge" model="landscape.BanlistStatus" />
                             </a>
                         </div>
                     }
                 </div>
 
-                <div class="d-flex flex-wrap">
+                <div class="deck-sort-bar">
+                    <label for="deckViewSortOption">Sort Decklist:</label>
+                    <select id="deckViewSortOption" class="form-select form-select-sm" autocomplete="off">
+                        <option value="name">Name</option>
+                        <option value="cost">Cost</option>
+                        <option value="cardType">Card Type</option>
+                        <option value="landscape">Landscape</option>
+                        <option value="attack">Attack</option>
+                        <option value="defense">Defense</option>
+                        <option value="banlist">Banlist Status</option>
+                        <option value="set">Set</option>
+                    </select>
+                    <label for="deckViewSortAscDesc" class="visually-hidden">Sort direction</label>
+                    <select id="deckViewSortAscDesc" class="form-select form-select-sm" autocomplete="off">
+                        <option value="a">Ascending</option>
+                        <option value="b">Descending</option>
+                    </select>
+                </div>
+
+                <div class="d-flex flex-wrap" id="deck-view-cards">
                     @foreach (var card in Model.QueryDeck.Cards.Where(x => x != null).OrderBy(x => x.Name))
                     {
-                        <div class="w-10">
-                            <a asp-page="/Card" asp-route-id="@card.Id" class="deck-card" data-card-id="@card.Id" data-type="card">
+                        var cardSetText = card.CardSets != null
+                            ? string.Join(",", card.CardSets.Select(x => $"#{x.Id}#"))
+                            : "";
+                        <div class="w-10 deck-view-card-item"
+                             data-id="@card.Id"
+                             data-name="@card.Name"
+                             data-cost="@(card.Cost.HasValue ? card.Cost.ToString() : "")"
+                             data-card-type="@card.TypeId"
+                             data-landscape="@card.LandscapeId"
+                             data-attack="@(card.Attack.HasValue ? card.Attack.ToString() : "")"
+                             data-defense="@(card.Defense.HasValue ? card.Defense.ToString() : "")"
+                             data-banlist="@((int)card.BanlistStatus)"
+                             data-set="@cardSetText">
+                            <a asp-page="/Card" asp-route-id="@card.Id" class="deck-card deck-card-wrapper d-block" data-card-id="@card.Id" data-type="card">
                                 <img class="deck-card-image w-100" alt="@card.Name" src="@(card.Image)" />
+                                <partial name="_BanlistBadge" model="card.BanlistStatus" view-data='new ViewDataDictionary(ViewData) { ["BanlistBadgeSize"] = "sm" }' />
                             </a>
                         </div>
                     }

@@ -20,3 +20,10 @@ var Landscape = {
     Rainbow: "6",
     LavaFlats: "7"
 };
+
+var BanlistStatus = {
+    Unlimited: "0",
+    Banned: "1",
+    Limited: "2",
+    Confusing: "3"
+};

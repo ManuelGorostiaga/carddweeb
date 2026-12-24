@@ -15,6 +15,7 @@ namespace CornDome.Models
         public int? Cost { get; set; }
         public int? Attack { get; set; }
         public int? Defense { get; set; }
+        public BanlistStatus BanlistStatus { get; set; } = BanlistStatus.Unlimited;
         public ICollection<CardSet> CardSets { get; set; } = [];
         public string BaseImage { get; set; }
         public string Image {
@@ -42,6 +43,7 @@ namespace CornDome.Models
             Cost = card.Cost;
             Attack = card.Attack;
             Defense = card.Defense;
+            BanlistStatus = card.BanlistStatus;
             CardSets = card.CardSets;
 
             var cardImage = card.GetRegularImage;
@@ -59,6 +61,7 @@ namespace CornDome.Models
             Cost = card.Cost;
             Attack = card.Attack;
             Defense = card.Defense;
+            BanlistStatus = card.BanlistStatus;
             CardSets = card.CardSets;
 
             var cardImage = card.GetRegularImage;

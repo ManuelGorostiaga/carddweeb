@@ -109,6 +109,7 @@
                     <tr>
                         <th class="ps-4" style="width: 90px;">ID</th>
                         <th>Name</th>
+                        <th style="width: 140px;">Banlist</th>
                         <th class="text-end pe-4" style="width: 180px;">Actions</th>
                     </tr>
                 </thead>
@@ -121,6 +122,16 @@
                                 <a asp-page="/Card" asp-route-id="@card.Id" class="card-name-link fw-semibold">
                                     @card.Name
                                 </a>
+                            </td>
+                            <td>
+                                @if (card.BanlistStatus != BanlistStatus.Unlimited)
+                                {
+                                    <span class="banlist-pill">@BanlistStatusConverter.ToDisplayString(card.BanlistStatus)</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
                             </td>
                             <td class="text-end pe-4">
                                 <div class="d-flex justify-content-end gap-2">
