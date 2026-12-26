@@ -27,7 +27,7 @@ namespace CornDome.Pages.CardCreator
         public string Image { get; set; } = string.Empty;
     }
 
-    public class IndexModel(ICustomCardRepository customCardRepository, CardDweebConfiguration configuration, ILogger<IndexModel> logger, UserRoleHelper userRoleHelper) : BasePageModel
+    public class IndexModel(ICustomCardRepository customCardRepository, CardDweebConfiguration configuration, ILogger<IndexModel> logger) : BasePageModel
     {
         private const int MaxImageBytes = 12 * 1024 * 1024;
         private const int MaxImageWidth = 4096;
@@ -55,22 +55,6 @@ namespace CornDome.Pages.CardCreator
 
             if (request == null)
                 return BadRequest(new { success = false, message = "Invalid card data." });
-
-            var user = await GetUser();
-
-            if (!userRoleHelper.IsPatreonMember(User) && !userRoleHelper.IsAdmin(User))
-            {
-                var existingCards = await customCardRepository.CountByUserId(user.Id);
-
-                if (existingCards >= FreeCustomCardLimit)
-                {
-                    return StatusCode(403, new
-                    {
-                        success = false,
-                        message = "You've reached the limit of 10 custom cards. Become a Patreon supporter to create more!"
-                    });
-                }
-            }
 
             var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
 

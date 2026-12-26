@@ -5,13 +5,6 @@
     ViewData["Title"] = "Deck Builder";
 }
 
-@if (UserRoleHelper.IsServedAds(User))
-{
-    <div class="mb-2 container">
-        <partial name="_BannerAd" />
-    </div>
-}
-
 @if (Model.QueryBuildFailed)
 {
     <div class="mb-1">
@@ -46,12 +39,9 @@
     </div>
     <div class="deck-area">
         <div class="row mb-4 mt-4 align-items-center justify-content-center" style="padding-left: 10px; padding-right: 10px;">
-            @if (User.Identity.IsAuthenticated)
-            {
-                <div class="col-2 action-link" data-bs-toggle="modal" data-bs-target="#saveModal">
-                    <i class="bi bi-floppy save-icon" ></i> Save Deck
-                </div>
-            }
+            <div class="col-2 action-link" data-bs-toggle="modal" data-bs-target="#saveModal">
+                <i class="bi bi-floppy save-icon" ></i> Save Deck
+            </div>
             <div class="col-2 action-link" id="permalinkExport">
                 <i class="bi bi-link-45deg"></i> Copy Permalink
             </div>
@@ -313,18 +303,6 @@
                               placeholder="Enter a description...">@Model.Description</textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="deckVisibility" class="form-label">
-                        Visibility
-                    </label>
-                    <select class="form-select"
-                            id="deckVisibility"
-                            name="Visibility">
-                        <option value="@((int)DeckVisibility.Visible)" selected="@(Model.Visibility == DeckVisibility.Visible)">Public</option>
-                        <option value="@((int)DeckVisibility.Limited)" selected="@(Model.Visibility == DeckVisibility.Limited)">Unlisted</option>
-                        <option value="@((int)DeckVisibility.Invisible)" selected="@(Model.Visibility == DeckVisibility.Invisible)">Private</option>
-                    </select>
-                </div>
-                <div class="mb-3">
                     <label for="deckIconCardId" class="form-label">
                         Icon Card <span class="text-muted">(custom cards not eligible)</span>
                     </label>
@@ -419,18 +397,6 @@
                               rows="3"
                               maxlength="400"
                               placeholder="Enter a description..."></textarea>
-                </div>
-                <div class="mb-3">
-                    <label for="importDeckVisibility" class="form-label">
-                        Visibility
-                    </label>
-                    <select class="form-select"
-                            id="importDeckVisibility"
-                            name="Visibility">
-                        <option value="@((int)DeckVisibility.Visible)">Public</option>
-                        <option value="@((int)DeckVisibility.Limited)">Unlisted</option>
-                        <option value="@((int)DeckVisibility.Invisible)">Private</option>
-                    </select>
                 </div>
 
                 <div class="mb-3">

@@ -13,6 +13,5 @@ namespace CornDome.Common.Repository
         Task<IEnumerable<User>> GetAll();
         Task<bool> LoginSuccess(User user);
         Task<List<User>> GetByIds(int[] ids);
-        Task<List<User>> GetPatreonSupporters(string[] patreonRoles);
     }
 }

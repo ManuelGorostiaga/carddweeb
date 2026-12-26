@@ -1,8 +1,5 @@
-using CornDome.Common;
 using CornDome.Common.Repository;
 using CornDome.Models;
-using CornDome.Repository.Patreon;
-using CornDome.Repository.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -14,16 +11,14 @@ namespace CornDome.Pages.Account
         public string Username { get; set; }
         public string Email { get; set; }
         public int ColorMode { get; set; }
-        public bool PatreonConnected { get; set; }
-        public string PatreonTier { get; set; }
     }
 
     [Authorize]
-    public class IndexModel(IUserRepository userRepository, IPatreonRepository patreonRepository) : BasePageModel
+    public class IndexModel(IUserRepository userRepository) : BasePageModel
     {
         [BindProperty]
         public LocalUser LocalUser { get; set; } = new LocalUser();
-        public async void OnGet()
+        public async Task OnGet()
         {
             var identifier = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
             var loggedInUser = await userRepository.GetUserById(int.Parse(identifier));
@@ -31,27 +26,6 @@ namespace CornDome.Pages.Account
             LocalUser.Email = loggedInUser?.Email;
             LocalUser.Username = User.Identity.Name;
             LocalUser.ColorMode = loggedInUser.ColorMode;
-
-            var patreonConnection = await patreonRepository.GetUserConnection(loggedInUser.Id);
-            
-
-            if (patreonConnection != null)
-            {
-                LocalUser.PatreonConnected = patreonConnection != null;
-
-                if (loggedInUser.UserRoles.Any(x => x.Role.Name == AppConstants.ROLE_PATREON_COOLGUY))
-                {
-                    LocalUser.PatreonTier = "The Cool Guy";
-                }
-                else if (loggedInUser.UserRoles.Any(x => x.Role.Name == AppConstants.ROLE_PATREON_DWEEB))
-                {
-                    LocalUser.PatreonTier = "The Dweeb";
-                }
-                else if (loggedInUser.UserRoles.Any(x => x.Role.Name == AppConstants.ROLE_PATREON_FLOOPER))
-                {
-                    LocalUser.PatreonTier = "The Flooper";
-                }
-            }
         }
 
         public async Task<IActionResult> OnPost()

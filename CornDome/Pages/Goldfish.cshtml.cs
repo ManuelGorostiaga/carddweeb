@@ -28,7 +28,7 @@ namespace CornDome.Pages
 
             try
             {
-                await BuildDeckFromQuery();
+                BuildDeckFromQuery();
             }
             catch (Exception ex)
             {
@@ -50,18 +50,14 @@ namespace CornDome.Pages
             }
         }
 
-        private async Task BuildDeckFromQuery()
+        private void BuildDeckFromQuery()
         {
             if (DeckId.HasValue)
             {
-                var loggedInUser = await GetUser();
-                if (loggedInUser != null && deckRepository.DoesUserHaveAccess(DeckId.Value, loggedInUser.Id))
+                Deck deck = deckRepository.GetDeck(DeckId.Value);
+                if (deck != null)
                 {
-                    Deck deck = deckRepository.GetDeck(DeckId.Value);
-                    if (deck != null)
-                    {
-                        QueryDeck = QueryDeck.GetFromString(deck.DeckString, Cards, CustomCards);
-                    }
+                    QueryDeck = QueryDeck.GetFromString(deck.DeckString, Cards, CustomCards);
                 }
             }
             else if (!string.IsNullOrWhiteSpace(GzDeck))

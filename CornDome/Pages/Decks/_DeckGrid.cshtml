@@ -25,22 +25,6 @@
 
                     <div class="card-body card-body-image"
                          style="background-image: url('@Html.Raw(iconImageUrl)');">
-                        <div class="deck-stats-overlay">
-                            <div class="deck-stat">
-                                <i class="bi bi-eye"></i>
-                                <span>@deck.Views</span>
-                            </div>
-
-                            <div class="deck-stat">
-                                <i class="bi bi-chat-dots"></i>
-                                <span>@deck.DeckComments.Count</span>
-                            </div>
-
-                            <div class="deck-stat">
-                                <i class="bi bi-heart"></i>
-                                <span>@deck.DeckLikes.Count</span>
-                            </div>
-                        </div>
                     </div>
                 </a>
 
@@ -49,25 +33,11 @@
                         @deck.DeckName
                     </h5>
 
-                    <div class="row">
+                    <div class="row align-items-center">
                         <div class="col-6">
                             <div class="small text-muted">
-                                <a asp-page="/Decks/User"
-                                   asp-route-userId="@deck.UserId">
-                                    @deck.User.UserName
-                                </a>
-                                @if (IconHelper.GetUserIcon(deck.User) == UserIcon.EarlyBacker)
-                                {
-                                    <img src="~/img/pig.webp" style="height: 30px; width: 30px;" />
-                                }
-                                else if (IconHelper.GetUserIcon(deck.User) == UserIcon.CoolGuy)
-                                {
-                                    <img src="~/img/logo-cool.png" style="height: 30px; width: 30px;" />
-                                }
-                                else if (IconHelper.GetUserIcon(deck.User) == UserIcon.Dweeb)
-                                {
-                                    <img src="~/img/logo.png" style="height: 30px; width: 30px;" />
-                                }
+                                <strong>Modified:</strong>
+                                @deck.Modified.ToString("MM/dd/yyyy")
                             </div>
                         </div>
 
@@ -78,18 +48,10 @@
                                         class="btn btn-danger"
                                         data-bs-toggle="modal"
                                         data-bs-target="#deleteDeckModal"
-                                        data-deck-id="@deck.Id">
+                                        data-deck-id="@deck.Id"
+                                        data-deck-description="@deck.DeckName">
                                     Delete
                                 </button>
-                            </div>
-                        }
-                        else
-                        {
-                            <div class="col-6">
-                                <div class="small text-muted text-end">
-                                    <strong>Modified:</strong>
-                                    @deck.Modified.ToString("MM/dd/yyyy")
-                                </div>
                             </div>
                         }
                     </div>

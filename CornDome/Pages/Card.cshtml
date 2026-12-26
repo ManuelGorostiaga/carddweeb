@@ -133,13 +133,6 @@ else
                     <a class="bold-label btn btn-primary" asp-page="/CardManage/Edit" asp-route-id="@selectedRevision.Id">Edit Card</a>
                 </div>
             }
-
-            @if (UserRoleHelper.IsServedAds(User))
-            {
-                <div class="mt-5">
-                    <partial name="_BannerAd" />
-                </div>
-            }
         </div>
     </div>
 }

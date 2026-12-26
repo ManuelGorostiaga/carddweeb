@@ -1,13 +1,12 @@
+using CornDome.Common;
 using CornDome.Common.Repository;
 using CornDome.Models;
 using CornDome.Models.Cards;
 using CornDome.Models.Main;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CornDome.Pages.Decks
 {
-    [Authorize]
     public class MineModel(ICardRepository cardRepository, IDeckRepository deckRepository) : BasePageModel
     {
         public List<Card> Cards { get; set; }
@@ -21,16 +20,14 @@ namespace CornDome.Pages.Decks
 
         public DeckGridViewModel DeckGrid { get; set; } = new();
 
-        public async Task OnGet()
+        public void OnGet()
         {
-            var loggedInUser = await GetUser();
-
             if (PageNumber < 1)
             {
                 PageNumber = 1;
             }
 
-            var totalDecks = deckRepository.GetTotalUserDecks(loggedInUser.Id);
+            var totalDecks = deckRepository.GetTotalUserDecks(AppConstants.DEFAULT_LOCAL_USER_ID);
 
             TotalPages = (int)Math.Ceiling(totalDecks / (double)PageSize);
 
@@ -39,7 +36,7 @@ namespace CornDome.Pages.Decks
                 PageNumber = TotalPages;
             }
 
-            Decks = deckRepository.GetUserDecks(loggedInUser.Id, PageNumber, PageSize);
+            Decks = deckRepository.GetUserDecks(AppConstants.DEFAULT_LOCAL_USER_ID, PageNumber, PageSize);
 
             DeckGrid = new DeckGridViewModel
             {
@@ -48,7 +45,7 @@ namespace CornDome.Pages.Decks
                 TotalPages = TotalPages,
                 BaseUrl = BaseUrl,
                 Cards = [.. cardRepository.GetAll()],
-                UserId = loggedInUser.Id
+                UserId = AppConstants.DEFAULT_LOCAL_USER_ID
             };
         }
     }

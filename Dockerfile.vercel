@@ -42,8 +42,6 @@ ENV DatabasePaths__BackupLocation=/app/data/db/backups/
 ENV ConnectionStrings__CardsDb="Data Source=/app/data/db/carddatabase.db"
 ENV ConnectionStrings__MasterDb="Data Source=/app/data/db/main_database.db"
 ENV ConnectionStrings__TournamentDb="Data Source=/app/data/db/tournament_database.db"
-ENV Authentication__Google__ClientId="vercel-placeholder-client-id"
-ENV Authentication__Google__ClientSecret="vercel-placeholder-client-secret"
 
 EXPOSE 80
 ENTRYPOINT ["sh", "-c", "ASPNETCORE_URLS=http://+:${PORT:-80} exec dotnet CornDome.dll"]

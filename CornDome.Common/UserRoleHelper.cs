@@ -4,37 +4,6 @@ namespace CornDome.Common
 {
     public class UserRoleHelper
     {
-        public bool IsPatreonMember(ClaimsPrincipal principal)
-        {
-            if (principal == null || !principal.Identity.IsAuthenticated)
-                return false;
-
-            string[] patreonRoles = [
-                AppConstants.ROLE_ADMIN,
-                AppConstants.ROLE_PATREON_COOLGUY,
-                AppConstants.ROLE_PATREON_DWEEB,
-                AppConstants.ROLE_PATREON_FLOOPER
-            ];
-
-            return IsInAnyRole(principal, patreonRoles);
-        }
-
-        public bool IsServedAds(ClaimsPrincipal principal)
-        {
-            if (principal == null || !principal.Identity.IsAuthenticated)
-                return true;
-
-            string[] noAdsRoles = [
-                AppConstants.ROLE_ADMIN,
-                AppConstants.ROLE_COOL_GUY,
-                AppConstants.ROLE_PATREON_COOLGUY,
-                AppConstants.ROLE_PATREON_DWEEB,
-                AppConstants.ROLE_PATREON_FLOOPER
-            ];
-
-            return !IsInAnyRole(principal, noAdsRoles);
-        }
-
         public bool IsCardManager(ClaimsPrincipal principal)
         {
             if (principal == null || !principal.Identity.IsAuthenticated)

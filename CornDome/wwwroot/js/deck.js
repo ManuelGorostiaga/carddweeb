@@ -53,8 +53,7 @@ async function saveDeckChanges(values = {}) {
         'input[name="__RequestVerificationToken"]'
     )?.value;
 
-    const visibility = values.visibility ??
-        (currentVisibility ?? parseInt(document.getElementById("deckVisibility").value, 10));
+    const visibility = 2;
 
     const description = values.description ??
         document.getElementById("deckDescription").value;
@@ -125,7 +124,11 @@ document.getElementById("saveDatabaseButton").onclick = async function () {
 
     button.disabled = false;
 
-    if (result.ok) {
+    if (result && result.success) {
+        if (result.deckId && !new URLSearchParams(window.location.search).get("id")) {
+            window.location.href = `/Deck?id=${result.deckId}`;
+            return;
+        }
         alert(result.message);
 
         const modalElement = document.getElementById("saveModal");

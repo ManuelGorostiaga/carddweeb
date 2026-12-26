@@ -8,23 +8,6 @@
 @Html.AntiForgeryToken()
 
 <div class="dweeble-layout">
-    <!-- Left advertisement -->
-    <aside class="dweeble-ad dweeble-ad-left">
-        @if (UserRoleHelper.IsServedAds(User))
-        {
-            <partial name="_BannerAd" />
-        }
-    </aside>
-    
-    
-    <!-- Left advertisement -->
-    <aside class="dweeble-ad dweeble-ad-top">
-        @if (UserRoleHelper.IsServedAds(User))
-        {
-            <partial name="_BannerAd" />
-        }
-    </aside>
-
     <main class="daily-game">
 
         <div class="daily-header">
@@ -193,15 +176,6 @@
         </div>
 
     </main>
-
-    
-    <!-- Left advertisement -->
-    <aside class="dweeble-ad dweeble-ad-right">
-        @if (UserRoleHelper.IsServedAds(User))
-        {
-            <partial name="_BannerAd" />
-        }
-    </aside>
 </div>
 
 @section Styles {

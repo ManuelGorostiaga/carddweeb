@@ -12,18 +12,17 @@ namespace CornDome.Helpers
     }
     public class IconHelper
     {
-        private static readonly string[] DweebRoles = [AppConstants.ROLE_PATREON_DWEEB, AppConstants.ROLE_PATREON_FLOOPER];
-        private static readonly string[] CoolGuyRoles = [AppConstants.ROLE_COOL_GUY, AppConstants.ROLE_PATREON_COOLGUY];
+        private static readonly string[] CoolGuyRoles = [AppConstants.ROLE_COOL_GUY];
         private static readonly string[] EarlyBackerRole = [AppConstants.ROLE_EARLY_BACKER];
         public static UserIcon GetUserIcon(User user)
         {
+            if (user == null || user.UserRoles == null)
+            {
+                return UserIcon.None;
+            }
             if (user.UserRoles.Any(x => EarlyBackerRole.Contains(x.Role.Name)))
             {
                 return UserIcon.EarlyBacker;
-            }
-            else if (user.UserRoles.Any(x => DweebRoles.Contains(x.Role.Name)))
-            {
-                return UserIcon.Dweeb;
             }
             else if (user.UserRoles.Any(x => CoolGuyRoles.Contains(x.Role.Name)))
             {
@@ -37,7 +36,7 @@ namespace CornDome.Helpers
 
         public static bool HasIcon(User user)
         {
-            return user.UserRoles.Any(x => CoolGuyRoles.Contains(x.Role.Name) || DweebRoles.Contains(x.Role.Name));
+            return user?.UserRoles != null && user.UserRoles.Any(x => CoolGuyRoles.Contains(x.Role.Name));
         }
     }
 }

@@ -1,8 +1,8 @@
+using CornDome.Common;
 using CornDome.Common.Repository;
 using CornDome.Models;
 using CornDome.Models.Cards;
 using CornDome.Models.Main;
-using CornDome.Models.Users;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CornDome.Pages
@@ -42,7 +42,7 @@ namespace CornDome.Pages
 
             try
             {
-                await BuildDeckFromQuery();
+                BuildDeckFromQuery();
             }
             catch (Exception)
             {
@@ -50,42 +50,21 @@ namespace CornDome.Pages
             }
         }
 
-        private async Task BuildDeckFromQuery()
+        private void BuildDeckFromQuery()
         {
-            var isLoggedIn = User.Identity.IsAuthenticated;
-            User user = isLoggedIn ? await GetUser() : null;
             if (DeckId.HasValue)
             {
-                bool accessible;
-                if (User.Identity.IsAuthenticated)
+                Deck deck = deckRepository.GetDeck(DeckId.Value);
+
+                if (deck != null)
                 {
-                    accessible = deckRepository.DoesUserHaveAccess(DeckId.Value, user.Id);
-                }
-                else
-                {
-                    accessible = deckRepository.IsPublic(DeckId.Value);
-                }
-
-                Deck deck = null;
-
-                if (accessible)
-                {
-                    deck = deckRepository.GetDeck(DeckId.Value);
-
-                    if (deck != null)
-                    {
-                        QueryDeck = QueryDeck.GetFromString(deck.DeckString, Cards, CustomCards);
-
-                        if (isLoggedIn && deck.UserId == user.Id)
-                        {
-                            Description = deck.Description;
-                            DeckName = deck.DeckName;
-                            IconCard = deck.IconCardId;
-                            Visibility = deck.Visibility;
-                            IsMyDeck = true;
-                        }
-                        IsDbDeck = true;
-                    }
+                    QueryDeck = QueryDeck.GetFromString(deck.DeckString, Cards, CustomCards);
+                    Description = deck.Description;
+                    DeckName = deck.DeckName;
+                    IconCard = deck.IconCardId;
+                    Visibility = DeckVisibility.Invisible;
+                    IsMyDeck = deck.UserId == AppConstants.DEFAULT_LOCAL_USER_ID;
+                    IsDbDeck = true;
                 }
             }
             else if (!string.IsNullOrWhiteSpace(GzDeck))

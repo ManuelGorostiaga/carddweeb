@@ -3,13 +3,11 @@ using CornDome.Common.Repository;
 using CornDome.Common.Stores;
 using CornDome.Helpers;
 using CornDome.Middleware;
-using CornDome.Models.Patreon;
 using CornDome.Models.Users;
 using CornDome.Repository;
 using CornDome.Repository.Cards;
 using CornDome.Repository.Discord;
 using CornDome.Repository.Main;
-using CornDome.Repository.Patreon;
 using CornDome.Repository.Tournaments;
 using CornDome.Repository.Users;
 using Microsoft.AspNetCore.DataProtection;
@@ -95,24 +93,6 @@ namespace CornDome
             });
         }
 
-        public static void AddAuthentication(WebApplicationBuilder builder)
-        {
-            string clientId = !string.IsNullOrEmpty(builder.Configuration[ConfigConstants.GOOGLE_CLIENTID_PATH])
-                ? builder.Configuration[ConfigConstants.GOOGLE_CLIENTID_PATH]
-                : Environment.GetEnvironmentVariable(ConfigConstants.GOOGLE_CLIENTID_ENV_PATH);
-
-            string clientSecret = !string.IsNullOrEmpty(builder.Configuration[ConfigConstants.GOOGLE_CLIENTSECRET_PATH])
-                ? builder.Configuration[ConfigConstants.GOOGLE_CLIENTSECRET_PATH]
-                : Environment.GetEnvironmentVariable(ConfigConstants.GOOGLE_CLIENTSECRET_ENV_PATH);
-
-            builder.Services.AddAuthentication()
-                .AddGoogle(options =>
-                {
-                    options.ClientId = clientId;
-                    options.ClientSecret = clientSecret;
-                });
-        }
-
         public static void AddAuthorization(WebApplicationBuilder builder)
         {
             builder.Services.AddScoped<IUserStore<User>, UserStore>();
@@ -120,7 +100,6 @@ namespace CornDome
 
             builder.Services.AddIdentity<User, Role>(options =>
             {
-                // Identity options here (e.g., password settings)
             })
                 .AddDefaultTokenProviders()
                 .AddRoleStore<RoleStore>()
@@ -129,7 +108,6 @@ namespace CornDome
 
             builder.Services.AddAuthorization(options =>
             {
-                // Define a policy that allows access only to users with the "Admin" role
                 options.AddPolicy("admin", policy =>
                     policy.RequireRole(AppConstants.ROLE_ADMIN));
                 options.AddPolicy("tournamentOrganizer", policy =>
@@ -140,20 +118,7 @@ namespace CornDome
                     policy.RequireRole(AppConstants.ROLE_COOL_GUY));
                 options.AddPolicy("editor", policy =>
                     policy.RequireRole(AppConstants.ROLE_ADMIN, AppConstants.ROLE_CARD_MANAGER));
-                options.AddPolicy("patreon", policy =>
-                    policy.RequireRole(AppConstants.ROLE_PATREON_COOLGUY, AppConstants.ROLE_PATREON_DWEEB, AppConstants.ROLE_PATREON_FLOOPER, AppConstants.ROLE_ADMIN));
             });
-        }
-
-        public static void AddPatreon(WebApplicationBuilder builder)
-        {
-            builder.Services.Configure<PatreonOptions>(
-                builder.Configuration.GetSection("Patreon"));
-
-            builder.Services.AddHttpClient<IPatreonRepository, PatreonRepository>();
-            builder.Services.AddScoped<IPatreonRoleService, PatreonRoleService>();
-            builder.Services.AddScoped<IPatreonSyncService, PatreonSyncService>();
-            builder.Services.AddHostedService<PatreonSyncHostedService>();
         }
 
         public static async Task Main(string[] args)
@@ -183,11 +148,9 @@ namespace CornDome
                 client.Timeout = TimeSpan.FromSeconds(DISCORD_TIMEOUT);
             });
 
-            AddPatreon(builder);
             AddDbContext(builder, builder.Services);
             AddRepositories(builder.Services);
             AddHelpers(builder.Services);
-            AddAuthentication(builder);
 
             builder.Services.Configure<ForwardedHeadersOptions>(options =>
             {
@@ -204,6 +167,23 @@ namespace CornDome
             AddAuthorization(builder);
 
             var app = builder.Build();
+            using (var scope = app.Services.CreateScope())
+            {
+                var mainContext = scope.ServiceProvider.GetRequiredService<MainContext>();
+                if (!mainContext.Users.Any(u => u.Id == AppConstants.DEFAULT_LOCAL_USER_ID))
+                {
+                    mainContext.Users.Add(new User
+                    {
+                        Id = AppConstants.DEFAULT_LOCAL_USER_ID,
+                        UserName = "Owner",
+                        NormalizedUserName = "OWNER",
+                        Email = "local@carddweeb.local",
+                        NormalizedEmail = "LOCAL@CARDDWEEB.LOCAL",
+                        LastLogin = DateTime.UtcNow
+                    });
+                    mainContext.SaveChanges();
+                }
+            }
             app.UseForwardedHeaders();
 
             // Configure the HTTP request pipeline.

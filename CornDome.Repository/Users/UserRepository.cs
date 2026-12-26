@@ -87,15 +87,6 @@ namespace CornDome.Repository.Users
                 .ToListAsync();
         }
 
-        public async Task<List<User>> GetPatreonSupporters(string[] patreonRoles)
-        {
-            return await context.Users
-                .Include(x => x.UserRoles)
-                .ThenInclude(y => y.Role)
-                .Where(u => u.UserRoles.Any(x => patreonRoles.Contains(x.Role.Name)))
-                .ToListAsync();
-        }
-
         public async Task<bool> DeleteUser(int id)
         {
             try
@@ -128,10 +119,6 @@ namespace CornDome.Repository.Users
                     .ExecuteDeleteAsync();
 
                 await context.DiscordConnections
-                    .Where(x => x.UserId == id)
-                    .ExecuteDeleteAsync();
-
-                await context.PatreonConnections
                     .Where(x => x.UserId == id)
                     .ExecuteDeleteAsync();
 

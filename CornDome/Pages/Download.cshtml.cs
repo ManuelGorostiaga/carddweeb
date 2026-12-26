@@ -252,7 +252,7 @@ namespace CornDome.Pages
             Cards = cardRepository.GetAll();
             CustomCards = await customCardRepository.GetAllPublic();
 
-            await BuildDeckFromQuery();
+            BuildDeckFromQuery();
 
             if (QueryDeck != null)
             {
@@ -265,29 +265,14 @@ namespace CornDome.Pages
             return Page();
         }
 
-        private async Task BuildDeckFromQuery()
+        private void BuildDeckFromQuery()
         {
-            var isLoggedIn = User.Identity.IsAuthenticated;
-            User user = isLoggedIn ? await GetUser() : null;
             if (DeckId.HasValue)
             {
-                bool accessible;
-                if (User.Identity.IsAuthenticated)
+                Deck deck = deckRepository.GetDeck(DeckId.Value);
+                if (deck != null)
                 {
-                    accessible = deckRepository.DoesUserHaveAccess(DeckId.Value, user.Id);
-                }
-                else
-                {
-                    accessible = deckRepository.IsPublic(DeckId.Value);
-                }
-
-                if (accessible)
-                {
-                    Deck deck = deckRepository.GetDeck(DeckId.Value);
-                    if (deck != null)
-                    {
-                        QueryDeck = QueryDeck.GetFromString(deck.DeckString, Cards, CustomCards);
-                    }
+                    QueryDeck = QueryDeck.GetFromString(deck.DeckString, Cards, CustomCards);
                 }
             }
             else if (!string.IsNullOrWhiteSpace(GzDeck))

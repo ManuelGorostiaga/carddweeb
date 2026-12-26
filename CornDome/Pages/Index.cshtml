@@ -10,12 +10,6 @@
     <section class="article-area">
         <div class="left-area">
             <img src="~/img/card-dweeb.jpg" alt="Jake holding a Dweeb and Cool Guy cups" class="w-100" />
-            @if (UserRoleHelper.IsServedAds(User))
-            {
-                <div class="mt-4 container">
-                    <partial name="_BannerAd" />
-                </div>
-            }
         </div>
         <aside class="right-area">
             <div style="padding: 10px 5px; border-bottom: 1px solid lightgray">
@@ -26,16 +20,6 @@
                         <partial name="_BanlistBadge" model="Model.CardOfTheDay.BanlistStatus" />
                     </div>
                 </a>
-            </div>
-            <div style="padding: 10px 5px; border-bottom: 1px solid lightgray">
-                <h3>Thank you to our Patreon Supporters</h3>
-                <p>Every penny goes directly into maintaining and improving Card Dweeb.</p>
-                @if (Model.PatreonSupporters.Count > 0)
-                {
-                    <h5>
-                        Supporters: @string.Join(", ", Model.PatreonSupporters.Select(x => x.UserName))
-                    </h5>
-                }
             </div>
             <div style="padding: 10px 5px; border-bottom: 1px solid lightgray">
                 <h3>Please support the 3rd Kickstarter if you can! It is fully funded with more stretch goals coming!</h3>

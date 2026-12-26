@@ -288,7 +288,6 @@ document.getElementById("importDeckButton").onclick = async function () {
     const params = new URLSearchParams(window.location.search);
     const deckId = params.get('id');
 
-    const visibility = parseInt(document.getElementById("importDeckVisibility").value, 10);
     const description = document.getElementById("importDeckDescription").value;
     const deckName = document.getElementById("importDeckName").value;
     const deckContent = document.getElementById('importDeckText').value;
@@ -302,7 +301,7 @@ document.getElementById("importDeckButton").onclick = async function () {
         body: JSON.stringify({
             deckContent: deckContent,
             deckName: deckName,
-            visibility: visibility,
+            visibility: 2,
             description: description,
             iconId: -1
         })
@@ -357,7 +356,6 @@ document.getElementById("saveDatabaseButton").onclick = async function () {
     const params = new URLSearchParams(window.location.search);
     const deckId = params.get('id');
 
-    const visibility = parseInt(document.getElementById("deckVisibility").value, 10);
     const description = document.getElementById("deckDescription").value;
     const deckName = document.getElementById("deckName").value;
     const iconId = document.getElementById("deckIconCardId").value;
@@ -370,7 +368,7 @@ document.getElementById("saveDatabaseButton").onclick = async function () {
         },
         body: JSON.stringify({
             deckContent: deckToString(),
-            visibility: visibility,
+            visibility: 2,
             description: description,
             iconId: iconId == "" ? -1 : iconId,
             deckName: deckName,
@@ -407,6 +405,15 @@ document.getElementById("saveDatabaseButton").onclick = async function () {
         errorBox.classList.remove('d-none');
     }
     else {
+        if (result.deckId) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('id', result.deckId);
+            url.searchParams.delete('deck');
+            url.searchParams.delete('gzdeck');
+            window.history.replaceState({}, '', url.toString());
+            const modalLabel = document.getElementById('saveModalLabel');
+            if (modalLabel) modalLabel.textContent = 'Save Deck';
+        }
         alert(result.message);
         const modalElement = document.getElementById('saveModal');
         const modal = bootstrap.Modal.getInstance(modalElement);

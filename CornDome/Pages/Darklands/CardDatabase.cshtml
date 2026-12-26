@@ -4,13 +4,6 @@
     ViewData["Title"] = "Darklands Card Database";
 }
 
-@if (UserRoleHelper.IsServedAds(User))
-{
-    <div>
-        <partial name="_BannerAd" />
-    </div>
-}
-
 <div class="mt-2">
     <fieldset id="filterBox" class="d-grid">
         <legend>Filters and Sort</legend>
